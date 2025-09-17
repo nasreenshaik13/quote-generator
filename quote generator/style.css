@@ -1,0 +1,120 @@
+/* Reset & Global Styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  height: 100vh;
+  width: 100vw;
+  font-family: 'Segoe UI', sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(-45deg, #ff9a9e, #fad0c4, #a1c4fd, #c2e9fb);
+  background-size: 400% 400%;
+  animation: gradientBG 12s ease infinite;
+  overflow: hidden;
+}
+
+/* Animated Gradient */
+@keyframes gradientBG {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Floating Dots */
+.floating-dots span {
+  position: absolute;
+  width: 150px;
+  height: 150px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 50%;
+  animation: float 14s ease-in-out infinite;
+}
+
+.floating-dots span:nth-child(1) { top: 15%; left: 10%; animation-delay: 0s; }
+.floating-dots span:nth-child(2) { top: 70%; left: 75%; animation-delay: 4s; }
+.floating-dots span:nth-child(3) { top: 50%; left: 35%; animation-delay: 8s; }
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-30px); }
+}
+
+/* Quote Container (Glassmorphism) */
+.quote-container {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  padding: 40px;
+  border-radius: 20px;
+  text-align: center;
+  width: 90%;
+  max-width: 600px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+  color: white;
+  animation: bounceIn 1s ease;
+}
+
+/* Header */
+.quote-container h1 {
+  font-size: 2.2rem;
+  margin-bottom: 25px;
+}
+
+/* Quote Text */
+.quote-box {
+  margin-bottom: 30px;
+}
+
+.quote-text, .quote-author {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: all 0.4s ease;
+}
+
+.quote-text.show, .quote-author.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.quote-text {
+  font-size: 1.6rem;
+  line-height: 1.4;
+}
+
+.quote-author {
+  margin-top: 10px;
+  font-size: 1.1rem;
+  font-style: italic;
+  color: #e0e0e0;
+}
+
+/* Button Styling */
+button {
+  background-color: rgba(255, 255, 255, 0.9);
+  color: #333;
+  border: none;
+  padding: 12px 25px;
+  font-size: 1rem;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+button:hover {
+  background-color: #ffffff;
+  transform: scale(1.05);
+}
+
+/* Bounce Animation */
+@keyframes bounceIn {
+  0% { opacity: 0; transform: scale(0.9) translateY(30px); }
+  60% { opacity: 1; transform: scale(1.05) translateY(-10px); }
+  100% { transform: scale(1) translateY(0); }
+}
